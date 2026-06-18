@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TaskFlow - Your premium productivity companion for managing tasks, habits, notes, and focus time">
+    <title>TaskFlow — Productivity Hub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h1 class="sidebar-brand">TaskFlow</h1>
+            <p class="sidebar-subtitle">Productivity Hub</p>
+        </div>
+        <nav class="nav-items">
+            <div class="nav-item active" data-section="tasks" id="nav-tasks">
+                <span class="nav-icon">☑</span>
+                <span class="nav-text">Tasks</span>
+            </div>
+            <div class="nav-item" data-section="habits" id="nav-habits">
+                <span class="nav-icon">🔄</span>
+                <span class="nav-text">Habits</span>
+            </div>
+            <div class="nav-item" data-section="notes" id="nav-notes">
+                <span class="nav-icon">📝</span>
+                <span class="nav-text">Notes</span>
+            </div>
+            <div class="nav-item" data-section="timer" id="nav-timer">
+                <span class="nav-icon">⏱</span>
+                <span class="nav-text">Timer</span>
+            </div>
+        </nav>
+        <div class="sidebar-stats">
+            <div class="stat-item">
+                <span class="stat-label">Tasks Done</span>
+                <span class="stat-value" id="stat-tasks-done">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Streak</span>
+                <span class="stat-value" id="stat-streak">0 days</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Focus Time</span>
+                <span class="stat-value" id="stat-focus">0 min</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Tasks Section -->
+        <section class="section active" id="section-tasks">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Daily Tasks</h2>
+                    <p class="section-subtitle">Stay organized and get things done</p>
+                </div>
+                <button class="btn-primary" id="btn-clear-completed">Clear Completed</button>
+            </div>
+            <div class="task-input-area">
+                <input type="text" class="input-field" id="task-input" placeholder="What do you need to do today?" autocomplete="off">
+                <select class="input-field" id="task-priority" style="width: auto; min-width: 120px;">
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                    <option value="low">Low</option>
+                </select>
+                <button class="btn-primary" id="btn-add-task">Add Task</button>
+            </div>
+            <div class="task-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="active">Active</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+            <div class="task-list" id="task-list">
+                <div class="empty-state" id="tasks-empty">
+                    <div class="empty-icon">✨</div>
+                    <div class="empty-text">No tasks yet. Add one above to get started!</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Habits Section -->
+        <section class="section" id="section-habits">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Habit Tracker</h2>
+                    <p class="section-subtitle">Build consistency, one day at a time</p>
+                </div>
+                <button class="btn-primary" id="btn-add-habit">+ New Habit</button>
+            </div>
+            <div class="habits-grid" id="habits-grid">
+                <div class="empty-state" id="habits-empty">
+                    <div class="empty-icon">🌱</div>
+                    <div class="empty-text">Start building habits! Click "+ New Habit" to begin.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Notes Section -->
+        <section class="section" id="section-notes">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Notes</h2>
+                    <p class="section-subtitle">Capture your thoughts and ideas</p>
+                </div>
+                <button class="btn-primary" id="btn-add-note">+ New Note</button>
+            </div>
+            <div class="notes-grid" id="notes-grid">
+                <div class="empty-state" id="notes-empty">
+                    <div class="empty-icon">💡</div>
+                    <div class="empty-text">No notes yet. Start capturing your ideas!</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timer Section -->
+        <section class="section" id="section-timer">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Focus Timer</h2>
+                    <p class="section-subtitle">Deep work with the Pomodoro technique</p>
+                </div>
+            </div>
+            <div class="timer-container">
+                <div class="timer-modes">
+                    <button class="timer-mode-btn active" data-mode="work" id="mode-work">Focus</button>
+                    <button class="timer-mode-btn" data-mode="short" id="mode-short">Short Break</button>
+                    <button class="timer-mode-btn" data-mode="long" id="mode-long">Long Break</button>
+                </div>
+                <div class="timer-display">
+                    <div class="timer-circle">
+                        <svg viewBox="0 0 200 200">
+                            <defs>
+                                <linearGradient id="timer-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#7c5cfc" />
+                                    <stop offset="100%" stop-color="#00d4ff" />
+                                </linearGradient>
+                            </defs>
+                            <circle cx="100" cy="100" r="90" class="timer-bg" />
+                            <circle cx="100" cy="100" r="90" class="timer-progress" id="timer-progress" />
+                        </svg>
+                        <div class="timer-time" id="timer-time">25:00</div>
+                        <div class="timer-label" id="timer-label">Focus</div>
+                    </div>
+                </div>
+                <div class="timer-controls">
+                    <button class="timer-btn" id="btn-timer-reset" title="Reset">
+                        ↺
+                    </button>
+                    <button class="timer-btn primary" id="btn-timer-toggle" title="Start/Pause">
+                        ▶
+                    </button>
+                    <button class="timer-btn" id="btn-timer-skip" title="Skip">
+                        ⏭
+                    </button>
+                </div>
+                <div class="timer-sessions" id="timer-sessions">
+                    <div class="session-dot active"></div>
+                    <div class="session-dot"></div>
+                    <div class="session-dot"></div>
+                    <div class="session-dot"></div>
+                </div>
+                <div class="timer-stats">
+                    <div class="timer-stat-card card">
+                        <div class="timer-stat-value" id="stat-pomodoros">0</div>
+                        <div class="timer-stat-label">Sessions</div>
+                    </div>
+                    <div class="timer-stat-card card">
+                        <div class="timer-stat-value" id="stat-total-focus">0m</div>
+                        <div class="timer-stat-label">Focus Time</div>
+                    </div>
+                    <div class="timer-stat-card card">
+                        <div class="timer-stat-value" id="stat-today-focus">0m</div>
+                        <div class="timer-stat-label">Today</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Add Habit Modal -->
+    <div class="modal-overlay" id="habit-modal">
+        <div class="modal">
+            <h3 class="modal-title">Create New Habit</h3>
+            <div class="form-group">
+                <label class="form-label">Habit Name</label>
+                <input type="text" class="input-field" id="habit-name-input" placeholder="e.g., Morning Meditation" autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Target (days per week)</label>
+                <select class="input-field" id="habit-target-input">
+                    <option value="7">Every day (7)</option>
+                    <option value="6">6 days</option>
+                    <option value="5" selected>5 days</option>
+                    <option value="4">4 days</option>
+                    <option value="3">3 days</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Color</label>
+                <div class="form-row">
+                    <button class="color-option active" data-color="#7c5cfc" style="background:#7c5cfc; width:36px; height:36px; border-radius:50%; border:2px solid transparent; cursor:pointer;"></button>
+                    <button class="color-option" data-color="#00d4ff" style="background:#00d4ff; width:36px; height:36px; border-radius:50%; border:2px solid transparent; cursor:pointer;"></button>
+                    <button class="color-option" data-color="#ff6b9d" style="background:#ff6b9d; width:36px; height:36px; border-radius:50%; border:2px solid transparent; cursor:pointer;"></button>
+                    <button class="color-option" data-color="#00e88f" style="background:#00e88f; width:36px; height:36px; border-radius:50%; border:2px solid transparent; cursor:pointer;"></button>
+                    <button class="color-option" data-color="#ffb347" style="background:#ffb347; width:36px; height:36px; border-radius:50%; border:2px solid transparent; cursor:pointer;"></button>
+                </div>
+            </div>
+            <div style="display:flex; gap:12px; justify-content:flex-end; margin-top:1.5rem;">
+                <button class="btn-secondary" id="btn-cancel-habit">Cancel</button>
+                <button class="btn-primary" id="btn-save-habit">Create Habit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Note Editor Modal -->
+    <div class="note-editor" id="note-editor">
+        <div class="note-editor-content">
+            <div class="note-editor-header">
+                <input type="text" id="note-title-input" placeholder="Untitled Note" autocomplete="off">
+                <button class="btn-icon" id="btn-close-note" style="font-size:1.5rem;">✕</button>
+            </div>
+            <div class="note-editor-body">
+                <textarea id="note-body-input" placeholder="Start writing your note..."></textarea>
+            </div>
+            <div class="note-editor-footer">
+                <div style="display:flex; gap:8px;">
+                    <select class="input-field" id="note-tag-input" style="width:auto;min-width:120px;padding:8px 12px;">
+                        <option value="">No Tag</option>
+                        <option value="personal">Personal</option>
+                        <option value="work">Work</option>
+                        <option value="idea">Idea</option>
+                        <option value="todo">To-do</option>
+                    </select>
+                </div>
+                <div style="display:flex; gap:8px;">
+                    <button class="btn-secondary" id="btn-delete-note">Delete</button>
+                    <button class="btn-primary" id="btn-save-note">Save Note</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
